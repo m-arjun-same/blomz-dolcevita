@@ -12,3 +12,47 @@
     }
   });
 
+
+/* Native one-section-at-a-time vertical scrolling */
+@media (hover: none), (pointer: coarse) {
+  html {
+    scroll-snap-type: y mandatory;
+    scroll-padding-top: 0;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  body {
+    scroll-snap-type: y mandatory;
+    scroll-padding-top: 0;
+    overscroll-behavior-y: contain;
+  }
+
+  /* Snap real page sections, not individual Zero Block elements. */
+  .t-rec:not(#rec2442650983) {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  /* The audio utility record is not a visual section. */
+  #rec2442650983 {
+    scroll-snap-align: none;
+    scroll-snap-stop: normal;
+  }
+}
+
+/* Keep the same section snapping available for desktop trackpads/mice. */
+@media (hover: hover) and (pointer: fine) {
+  html {
+    scroll-snap-type: y mandatory;
+    scroll-padding-top: 0;
+  }
+  .t-rec:not(#rec2442650983) {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  #rec2442650983 {
+    scroll-snap-align: none;
+    scroll-snap-stop: normal;
+  }
+}
